@@ -10,6 +10,7 @@
 - `src/popup/popup.js`：`isYouTube()` → `isSupportedPage()`，去掉「仅支持 YouTube」判断与文案；纯音频页面提示「字幕显示在页面底部」。
 - `src/options/options.html`、`src/offscreen/offscreen.html`、`src/popup/popup.html`：标题与品牌文案统一为「音轨翻译」。
 - `src/shared/prompts.js`：翻译系统提示词由 “YouTube live captions” 改为 “spoken audio from any web page — videos, live streams, podcasts, online meetings or voice messages”。
+- 图标：改为蓝底黄字「AUTR」，由 `tools/make_icons.py` 从主图生成 128 / 48 / 32 / 16 四张 PNG。
 
 性能与生命周期：
 
