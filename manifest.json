@@ -1,0 +1,75 @@
+{
+  "manifest_version": 3,
+  "name": "音轨翻译 · 全站实时字幕",
+  "short_name": "音轨翻译",
+  "version": "1.1.0",
+  "description": "监听任意标签页音轨（YouTube、B 站、Netflix、Twitch、播客等），用本地 Speaches / faster-whisper 识别，再翻译成简体中文，并把字幕叠加在网页视频上。",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "音轨翻译",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "src/background/service-worker.js"
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "contextMenus",
+    "clipboardWrite",
+    "tabCapture",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://api.deepseek.com/*",
+    "http://127.0.0.1:11434/*",
+    "http://127.0.0.1:8000/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "src/shared/settings.js",
+        "src/shared/languages.js",
+        "src/shared/text.js",
+        "src/content/overlay.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false,
+      "match_about_blank": false
+    }
+  ],
+  "commands": {
+    "toggle-audio": {
+      "suggested_key": {
+        "default": "Alt+Shift+A",
+        "mac": "Alt+Shift+A"
+      },
+      "description": "开始/停止 实时音轨翻译（任意网站）"
+    }
+  }
+}
